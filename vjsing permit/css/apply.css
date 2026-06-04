@@ -1,0 +1,410 @@
+/* =============================================
+   CHANGENAME — Apply Page Stylesheet (apply.css)
+   Extends style.css — import both in apply.html
+   ============================================= */
+
+/* =============================================
+   APPLY HERO / PAGE HEADER
+   ============================================= */
+.apply-hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--primary-dark) 0%, var(--primary) 55%, var(--primary-light) 100%);
+  padding: 9rem 2rem 5rem;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 38vh;
+}
+
+.apply-hero-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.apply-hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 720px;
+  margin: 0 auto;
+  animation: heroFadeIn 0.9s ease both;
+}
+
+.apply-hero-title {
+  font-size: clamp(2rem, 4.5vw, 3.2rem);
+  color: var(--white);
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+
+.apply-hero-title .accent { color: var(--accent); }
+
+.apply-hero-sub {
+  font-size: 1.05rem;
+  color: rgba(255, 255, 255, 0.75);
+  line-height: 1.65;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* =============================================
+   FORM SECTION
+   ============================================= */
+.form-section {
+  background: var(--off-white);
+  padding: 5rem 2rem 6rem;
+}
+
+.form-container {
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+/* =============================================
+   FORM CARD
+   ============================================= */
+.form-card {
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 3rem 3rem;
+  box-shadow: var(--shadow-md);
+  animation: heroFadeIn 0.7s 0.2s ease both;
+}
+
+/* =============================================
+   FORM GROUPS & LAYOUT
+   ============================================= */
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2rem;
+  margin-bottom: 1.4rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin-bottom: 1.4rem;
+}
+
+.form-group.full {
+  margin-bottom: 1.4rem;
+}
+
+.form-group:last-of-type {
+  margin-bottom: 0;
+}
+
+label {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--text-dark);
+  letter-spacing: 0.01em;
+}
+
+.req {
+  color: #e05454;
+  margin-left: 2px;
+}
+
+/* =============================================
+   INPUTS, TEXTAREAS, SELECT
+   ============================================= */
+input[type="text"],
+input[type="email"],
+input[type="tel"],
+textarea,
+select {
+  width: 100%;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--text-dark);
+  background: var(--off-white);
+  border: 1.5px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 0.8rem 1rem;
+  outline: none;
+  transition: border-color 0.22s, box-shadow 0.22s, background 0.22s;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--text-light);
+  font-weight: 400;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  border-color: var(--primary-light);
+  background: var(--white);
+  box-shadow: 0 0 0 3.5px rgba(80, 92, 132, 0.10);
+}
+
+textarea {
+  resize: vertical;
+  min-height: 110px;
+  line-height: 1.6;
+}
+
+/* Select wrapper */
+.select-wrapper {
+  position: relative;
+}
+
+.select-wrapper select {
+  cursor: pointer;
+  padding-right: 2.5rem;
+}
+
+.select-arrow {
+  position: absolute;
+  right: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-light);
+  font-size: 0.85rem;
+  pointer-events: none;
+}
+
+/* =============================================
+   VALIDATION STATES
+   ============================================= */
+.form-group.error input,
+.form-group.error textarea,
+.form-group.error select {
+  border-color: #e05454;
+  background: #fff8f8;
+  box-shadow: 0 0 0 3px rgba(224, 84, 84, 0.09);
+}
+
+.error-msg {
+  display: none;
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: #e05454;
+  margin-top: 0.1rem;
+}
+
+/* =============================================
+   RADIO BUTTONS
+   ============================================= */
+.radio-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  margin-top: 0.3rem;
+}
+
+.radio-label {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--text-mid);
+  cursor: pointer;
+  padding: 0.55rem 1.1rem;
+  border: 1.5px solid var(--border);
+  border-radius: 50px;
+  background: var(--off-white);
+  transition: border-color 0.2s, background 0.2s, color 0.2s;
+  user-select: none;
+}
+
+.radio-label:hover {
+  border-color: var(--primary-light);
+  background: var(--white);
+  color: var(--primary);
+}
+
+.radio-label input[type="radio"] {
+  display: none;
+  width: auto;
+}
+
+.radio-custom {
+  width: 16px;
+  height: 16px;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+  position: relative;
+  transition: border-color 0.2s;
+  background: var(--white);
+}
+
+.radio-custom::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) scale(0);
+  width: 7px;
+  height: 7px;
+  background: var(--primary);
+  border-radius: 50%;
+  transition: transform 0.2s;
+}
+
+.radio-label input[type="radio"]:checked ~ .radio-custom {
+  border-color: var(--primary);
+}
+
+.radio-label input[type="radio"]:checked ~ .radio-custom::after {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+.radio-label:has(input[type="radio"]:checked) {
+  border-color: var(--primary);
+  background: rgba(80, 92, 132, 0.07);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* =============================================
+   SUBMIT BUTTON & NOTE
+   ============================================= */
+.form-submit {
+  margin-top: 2.2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.submit-btn {
+  min-width: 220px;
+  justify-content: center;
+  font-size: 1rem;
+  position: relative;
+}
+
+.submit-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+.btn-loader {
+  display: none;
+  font-style: italic;
+  letter-spacing: 0.04em;
+}
+
+.form-note {
+  font-size: 0.82rem;
+  color: var(--text-light);
+  text-align: center;
+  line-height: 1.6;
+  max-width: 420px;
+}
+
+.form-note strong {
+  color: var(--text-mid);
+}
+
+/* =============================================
+   SUCCESS MESSAGE
+   ============================================= */
+.success-message {
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 4rem 3rem;
+  box-shadow: var(--shadow-md);
+  animation: heroFadeIn 0.6s ease both;
+}
+
+.success-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  background: #e8f9ef;
+  border: 2.5px solid #4caf7d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  color: #2e7d52;
+  margin-bottom: 1.4rem;
+  animation: successPop 0.5s 0.2s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes successPop {
+  from { transform: scale(0.5); opacity: 0; }
+  to   { transform: scale(1);   opacity: 1; }
+}
+
+.success-message h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.8rem;
+  color: var(--text-dark);
+  margin-bottom: 0.7rem;
+}
+
+.success-message p {
+  font-size: 1rem;
+  color: var(--text-mid);
+  line-height: 1.7;
+  max-width: 400px;
+}
+
+/* =============================================
+   FORM DIVIDER
+   ============================================= */
+.form-divider {
+  border: none;
+  border-top: 1px solid var(--border);
+  margin: 2rem 0;
+}
+
+/* =============================================
+   RESPONSIVE
+   ============================================= */
+@media (max-width: 680px) {
+  .form-card {
+    padding: 2rem 1.4rem;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+
+  .apply-hero {
+    padding: 8rem 1.5rem 4rem;
+  }
+
+  .apply-hero-title {
+    font-size: clamp(1.7rem, 7vw, 2.4rem);
+  }
+
+  .radio-group {
+    gap: 0.6rem;
+  }
+
+  .submit-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 400px) {
+  .form-card {
+    padding: 1.6rem 1rem;
+  }
+}

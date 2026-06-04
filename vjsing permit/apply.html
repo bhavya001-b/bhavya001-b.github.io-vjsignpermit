@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Apply for Permit — VJsign permit</title>
+  <link rel="icon" type="image/png" href="images/fevicon logo.jpeg" />
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="css/apply.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header class="navbar scrolled" id="navbar">
+    <div class="nav-inner">
+      <a href="index.html" class="nav-logo">
+        <img src="images/vjsign logo.png" alt="Logo" class="logo-img" />
+      </a>
+      <nav class="nav-links">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="apply.html" class="nav-link active">Apply Now</a>
+        <a href="about.html" class="nav-link">About Us</a>
+        <a href="apply.html" class="nav-cta">Get Permit →</a>
+      </nav>
+      <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu">
+      <a href="index.html" class="mob-link">Home</a>
+      <a href="apply.html" class="mob-link">Apply Now</a>
+      <a href="about.html" class="mob-link">About Us</a>
+      <a href="apply.html" class="mob-cta">Get Permit →</a>
+    </div>
+  </header>
+
+  <!-- PAGE HEADER -->
+  <section class="apply-hero">
+    <div class="apply-hero-bg">
+      <div class="hero-grid"></div>
+      <div class="hero-blob blob1"></div>
+      <div class="hero-blob blob2"></div>
+    </div>
+    <div class="apply-hero-content">
+      <span class="hero-badge">Permit Application</span>
+      <h1 class="apply-hero-title">Apply for Your New<br/><span class="accent">Signboard Permit Now!</span></h1>
+      <p class="apply-hero-sub">Please fill in your details below. All fields are mandatory.</p>
+    </div>
+  </section>
+
+  <!-- FORM SECTION -->
+  <section class="form-section">
+    <div class="form-container">
+
+      <!-- SUCCESS MESSAGE (hidden by default) -->
+      <div class="success-message" id="successMessage">
+        <div class="success-icon">✓</div>
+        <h3>Application Submitted!</h3>
+        <p>Thank you! Our team will review your application and contact you within <strong>1–5 working days</strong>.</p>
+        <a href="index.html" class="btn-primary" style="margin-top:1.5rem;display:inline-block;">Back to Home</a>
+      </div>
+
+      <!-- FORM CARD -->
+      <div class="form-card" id="formCard">
+        <form id="applyForm" action="https://api.web3forms.com/submit" method="POST" novalidate>
+
+          <!-- Web3Forms Access Key — replace with your actual key -->
+          <input type="hidden" name="access_key" value="b5f5102d-c6e4-4e6c-a26b-385d44fd210b" />
+          <input type="hidden" name="subject" value="New Signboard Permit Application" />
+          <input type="hidden" name="from_name" value="CHANGENAME Permit Portal" />
+
+          <!-- Honeypot spam protection -->
+          <input type="checkbox" name="botcheck" style="display:none;" tabindex="-1" autocomplete="off" />
+
+          <!-- Row: First + Last Name -->
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name <span class="req">*</span></label>
+              <input type="text" id="firstName" name="First Name" placeholder="John" required />
+              <span class="error-msg">Please enter your first name.</span>
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name <span class="req">*</span></label>
+              <input type="text" id="lastName" name="Last Name" placeholder="Smith" required />
+              <span class="error-msg">Please enter your last name.</span>
+            </div>
+          </div>
+
+          <!-- Email -->
+          <div class="form-group full">
+            <label for="email">Email Address <span class="req">*</span></label>
+            <input type="email" id="email" name="Email" placeholder="john@example.com" required />
+            <span class="error-msg">Please enter a valid email address.</span>
+          </div>
+
+          <!-- Phone -->
+          <div class="form-group full">
+            <label for="phone">Phone Number <span class="req">*</span></label>
+            <input type="tel" id="phone" name="Phone" placeholder="+1 (555) 000-0000" required />
+            <span class="error-msg">Please enter your phone number.</span>
+          </div>
+
+          <!-- Business Name -->
+          <div class="form-group full">
+            <label for="business">Company / Business Name <span class="req">*</span></label>
+            <input type="text" id="business" name="Business Name" placeholder="Your Business Ltd." required />
+            <span class="error-msg">Please enter your business name.</span>
+          </div>
+
+          <!-- Project Details -->
+          <div class="form-group full">
+            <label for="projectDetails">Project Details <span class="req">*</span></label>
+            <textarea id="projectDetails" name="Project Details" rows="4" placeholder="Please include your project's city/address" required></textarea>
+            <span class="error-msg">Please provide project details.</span>
+          </div>
+
+          <!-- Type of Sign -->
+          <div class="form-group full">
+            <label for="signType">Type of Sign <span class="req">*</span></label>
+            <div class="select-wrapper">
+              <select id="signType" name="Type of Sign" required>
+                <option value="" disabled selected>Select sign type…</option>
+                <option value="Storefront">Storefront</option>
+                <option value="Monument">Monument</option>
+                <option value="Pylon">Pylon</option>
+                <option value="Channel Letters">Channel Letters</option>
+                <option value="Cabinet/Box">Cabinet / Box</option>
+                <option value="Awning">Awning</option>
+                <option value="Banner">Banner</option>
+                <option value="Window Graphics">Window Graphics</option>
+                <option value="Other">Other</option>
+              </select>
+              <span class="select-arrow">▾</span>
+            </div>
+            <span class="error-msg">Please select a sign type.</span>
+          </div>
+
+          <!-- New or Replacement -->
+          <div class="form-group full">
+            <label>Is this a new sign or a replacement? <span class="req">*</span></label>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" name="Sign Status" value="New" required />
+                <span class="radio-custom"></span>
+                New Sign
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="Sign Status" value="Replacement" />
+                <span class="radio-custom"></span>
+                Replacement
+              </label>
+            </div>
+            <span class="error-msg" id="signStatusError">Please select an option.</span>
+          </div>
+
+          <!-- Sign Size -->
+          <div class="form-group full">
+            <label for="signSize">Sign Size <span class="req">*</span></label>
+            <input type="text" id="signSize" name="Sign Size" placeholder="Approximate dimensions if known (e.g. 4ft x 2ft)" required />
+            <span class="error-msg">Please enter the approximate sign size.</span>
+          </div>
+
+          <!-- Illuminated -->
+          <div class="form-group full">
+            <label>Will the sign be illuminated? <span class="req">*</span></label>
+            <div class="radio-group">
+              <label class="radio-label">
+                <input type="radio" name="Illuminated" value="Yes" required />
+                <span class="radio-custom"></span>
+                Yes
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="Illuminated" value="No" />
+                <span class="radio-custom"></span>
+                No
+              </label>
+              <label class="radio-label">
+                <input type="radio" name="Illuminated" value="Not Sure" />
+                <span class="radio-custom"></span>
+                Not Sure
+              </label>
+            </div>
+            <span class="error-msg" id="illuminatedError">Please select an option.</span>
+          </div>
+
+          <!-- Additional Notes -->
+          <div class="form-group full">
+            <label for="notes">Additional Notes</label>
+            <textarea id="notes" name="Additional Notes" rows="3" placeholder="Any other details you'd like to share…"></textarea>
+          </div>
+
+          <!-- Submit -->
+          <div class="form-submit">
+            <button type="submit" class="btn-primary btn-lg submit-btn" id="submitBtn">
+              <span class="btn-text">Submit Application →</span>
+              <span class="btn-loader" id="btnLoader">Submitting…</span>
+            </button>
+            <p class="form-note">After submission, our team will review your application and contact you within <strong>1–5 working days</strong>.</p>
+          </div>
+
+        </form>
+      </div><!-- /form-card -->
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">
+        <img src="images/vjsign logo.png" alt="VJsign permit" class="logo-img" />
+        <p>Signboard Permits, Made Simple.</p>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="apply.html">Apply Now</a>
+        <a href="about.html">About Us</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 VJsign permit. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    // Navbar scroll effect
+    const navbar = document.getElementById('navbar');
+    window.addEventListener('scroll', () => {
+      navbar.classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // Hamburger menu
+    const hamburger = document.getElementById('hamburger');
+    const mobileMenu = document.getElementById('mobileMenu');
+    hamburger.addEventListener('click', () => {
+      hamburger.classList.toggle('open');
+      mobileMenu.classList.toggle('open');
+    });
+
+    // Form validation & submission
+    const form = document.getElementById('applyForm');
+    const submitBtn = document.getElementById('submitBtn');
+    const btnLoader = document.getElementById('btnLoader');
+    const formCard = document.getElementById('formCard');
+    const successMessage = document.getElementById('successMessage');
+
+    function validateRadioGroup(name, errorId) {
+      const selected = form.querySelector(`input[name="${name}"]:checked`);
+      const errorEl = document.getElementById(errorId);
+      if (!selected) {
+        errorEl.style.display = 'block';
+        return false;
+      }
+      errorEl.style.display = 'none';
+      return true;
+    }
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      // Clear previous errors
+      document.querySelectorAll('.form-group.error').forEach(g => g.classList.remove('error'));
+      document.querySelectorAll('.error-msg').forEach(m => m.style.display = 'none');
+
+      let valid = true;
+
+      // Validate text/email/tel/select/textarea inputs
+      form.querySelectorAll('input[required], select[required], textarea[required]').forEach(input => {
+        if (!input.value.trim() || (input.tagName === 'SELECT' && input.value === '')) {
+          input.closest('.form-group').classList.add('error');
+          const errMsg = input.closest('.form-group').querySelector('.error-msg');
+          if (errMsg) errMsg.style.display = 'block';
+          valid = false;
+        }
+      });
+
+      // Validate radio groups
+      if (!validateRadioGroup('Sign Status', 'signStatusError')) valid = false;
+      if (!validateRadioGroup('Illuminated', 'illuminatedError')) valid = false;
+
+      if (!valid) {
+        // Scroll to first error
+        const firstError = form.querySelector('.form-group.error, .error-msg[style*="block"]');
+        if (firstError) firstError.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        return;
+      }
+
+      // Submit
+      submitBtn.disabled = true;
+      submitBtn.querySelector('.btn-text').style.display = 'none';
+      btnLoader.style.display = 'inline';
+
+      try {
+        const formData = new FormData(form);
+        const response = await fetch(form.action, {
+          method: 'POST',
+          body: formData
+        });
+        const result = await response.json();
+
+        if (result.success) {
+          formCard.style.display = 'none';
+          successMessage.style.display = 'flex';
+          successMessage.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+          throw new Error('Submission failed');
+        }
+      } catch (err) {
+        submitBtn.disabled = false;
+        submitBtn.querySelector('.btn-text').style.display = 'inline';
+        btnLoader.style.display = 'none';
+        alert('Something went wrong. Please try again or contact us directly.');
+      }
+    });
+
+    // Live validation — remove error on input
+    form.querySelectorAll('input, select, textarea').forEach(el => {
+      el.addEventListener('input', () => {
+        el.closest('.form-group')?.classList.remove('error');
+        const errMsg = el.closest('.form-group')?.querySelector('.error-msg');
+        if (errMsg) errMsg.style.display = 'none';
+      });
+    });
+    form.querySelectorAll('input[type="radio"]').forEach(radio => {
+      radio.addEventListener('change', () => {
+        document.getElementById('signStatusError').style.display = 'none';
+        document.getElementById('illuminatedError').style.display = 'none';
+      });
+    });
+  </script>
+
+</body>
+</html>
